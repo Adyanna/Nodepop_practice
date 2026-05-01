@@ -1,0 +1,314 @@
+/* body {
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00B7FF;
+} */
+
+.product-grid{
+  display: flex;
+  justify-content: left;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.product-card {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  /* gap: 1rem; */
+  width: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-body {
+  padding: 15px;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.product-owner {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #0d6efd;
+  margin-bottom: 10px;
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  background: #f1f1f1;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+.pagination-container {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  background: #eee;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #333;
+}
+
+.page-btn:hover {
+  background: #0d6efd;
+  color: white;
+}
+
+.page-btn.active {
+  background: #0d6efd;
+  color: white;
+}
+
+.limit-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    opacity: 0.8;
+    padding: 20px 25px;
+}
+
+.limit-selector select {
+    font-size: 12px;
+    padding: 2px 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/*------------PARA ICONO DE ELIMINAR --------------------*/
+.product-card {
+    position: relative;
+}
+
+.delete-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 22px;
+    height: 22px;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+.delete-btn img {
+    width: 100%;
+    height: 100%;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* -------------PARA EL MODAL DE NOTIFICACION ---------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: white;
+    padding: 14px 18px;
+    border-radius: 8px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-box p {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    border: none;
+    padding: 6px;
+    font-size: 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* verde cancelar */
+.cancel {
+    background: #e6f7ec;
+    color: #1a7f37;
+}
+
+.cancel:hover {
+    background: #cdeed9;
+}
+
+/* rojo eliminar */
+.delete {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.delete:hover {
+    background: #ffc9c9;
+}
+
+
+/* ///////////////// NUEVO PRODUCTO//////////////// */
+.create-container {
+    max-width: 420px;
+    margin: 40px auto;
+    font-family: Arial;
+}
+
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.create-form h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.create-form input[type="text"],
+.create-form input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.tags-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    padding: 5px 0;
+}
+
+.tags-box label {
+    background: #f3f3f3;
+    padding: 5px 8px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.tags-box input {
+    margin-right: 5px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #2d6cdf;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1f57b8;
+}
+
+
+/* ------------------ALERT----------------- */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    min-width: 220px;
+    max-width: 300px;
+
+    padding: 12px 16px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: white;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translateX(50px);
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* error */
+.toast.error {
+    background: #e53935;
+}
+
+/* animación entrada */
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* animación salida */
+.toast.hide {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.3s ease;
+}

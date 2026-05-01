@@ -1,0 +1,65 @@
+<%-include('./partials/page-head.html')%>
+<main>
+    <div class="create-container">
+
+        <form action="/products" method="POST" class="create-form">
+
+            <h2>Nuevo Producto</h2>
+
+            <label>Nombre</label>
+            <input type="text" name="name" value="<%= values?.name || '' %>">
+
+            <label>Precio</label>
+            <input type="number" name="price" min="0" value="<%= values?.price||''%>" required>
+
+            <label>Imagen (URL)</label>
+            <input type="text" name="image" value="<%= values?.image||''%>" >
+
+            <label>Tags</label>
+
+            <div class="tags-box" multiple>
+                <label><input type="checkbox" name="tags" value="work" <%=values?.tags.includes('work') ? 'checked' : '' %>> work</label>
+                <label><input type="checkbox" name="tags" value="lifestyle" <%=values?.tags.includes('lifestyle') ? 'checked' : '' %>> lifestyle</label>
+                <label><input type="checkbox" name="tags" value="motor" <%=values?.tags.includes('motor') ? 'checked' : '' %>> motor</label>
+                <label><input type="checkbox" name="tags" value="mobile" <%=values?.tags.includes('mobile') ? 'checked' : '' %>> mobile</label>
+            </div>
+
+            <button type="submit">Crear producto</button>
+
+        </form>
+
+    </div>
+    <% if (errorMessage) { %>
+    <div id="toast" class="toast error">
+        ⚠️ <%= errorMessage %>
+    </div>
+<% } %>
+
+
+  <% if (errorMessage) { %>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const toast = document.getElementById("toast");
+
+        if (toast) {
+            setTimeout(() => {
+                toast.classList.add("hide");
+
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+
+            }, 5000);
+        }
+
+    });
+</script>
+
+<% } %>
+
+
+
+
+</main>
+ <%-include('./partials/page-foot.html')%>

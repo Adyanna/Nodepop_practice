@@ -1,0 +1,25 @@
+{
+  "name": "nodepop",
+  "version": "1.0.0",
+  "description": "Practice to Node Js course",
+  "license": "ISC",
+  "author": "MilkaCQA",
+  "type": "module",
+  "scripts": {
+    "start": "node --watch --env-file=.env ./src/bin/www.js",
+    "seed:dev": "node --env-file=.env ./src/scripts/seed-BD.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-mongo": "^6.0.0",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^17.4.2",
+    "ejs": "~2.6.1",
+    "express": "~4.16.1",
+    "express-session": "^1.19.0",
+    "http-errors": "~1.6.3",
+    "mongoose": "^9.6.0",
+    "morgan": "~1.9.1"
+  }
+}

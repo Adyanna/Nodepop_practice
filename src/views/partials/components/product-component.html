@@ -1,0 +1,25 @@
+<div class="product-card">
+    <img src="<%= product.image %>" alt="producto" class="product-img">
+    <div class="product-body">
+        <h5 class="product-title">
+            <%= product.name %>
+        </h5>
+        <p class="product-owner">👤 <%= product.owner.name || 'Usuario' %>
+        </p>
+        <p class="product-price">$<%= product.price %>
+        </p>
+        <div class="product-tags">
+            <% product.tags.forEach(tag=> { %>
+                <span class="tag">
+                    <%= tag %>
+                </span>
+                <% }) %>
+        </div>
+        <!-- href="/products/delete/<%= product._id %>" -->
+       <% if (session.userId) { %>
+        <a href="#" class="delete-btn" data-id="<%=product._id%>">
+            <img src="./images/red-trash-can-icon.png" alt="delete">
+        </a>
+        <% } %>
+    </div>
+</div>

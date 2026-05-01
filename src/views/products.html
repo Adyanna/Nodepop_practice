@@ -1,0 +1,133 @@
+<%-include('./partials/page-head.html')%>
+    <main class="container-fluid mt-5">
+        <section class="text-center mb-5">
+            <h1 class="display-5 fw-bold">Los mejores productos están aquí 🛍️</h1>
+            <p class="text-muted">Explora, compra y encuentra lo que necesitas</p>
+        </section>
+        <section>
+            <form method="GET" action="/products" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" name="name" class="form-control" placeholder="Buscar producto"
+                        value="<%= query.name || '' %>">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="priceMin" class="form-control" placeholder="Precio min"
+                        value="<%= query.priceMin || '' %>">
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="priceMax" class="form-control" placeholder="Precio max"
+                        value="<%= query.priceMax || '' %>">
+                </div>
+                <div class="col-md-3">
+                    <select name="tags" class="form-select" multiple>
+                        <option value="work" <%=query.tags?.includes('work') ? 'selected' : '' %>>Work</option>
+                        <option value="lifestyle" <%=query.tags?.includes('lifestyle') ? 'selected' : '' %>>Lifestyle</option>
+                        <option value="motor" <%=query.tags?.includes('motor') ? 'selected' : '' %>>Motor</option>
+                        <option value="mobile" <%=query.tags?.includes('mobile') ? 'selected' : '' %>>Mobile</option>
+
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100">Filtrar</button>
+                </div>
+
+            </form>
+        </section>
+        <section>
+            <div class="limit-selector">
+                <label for="limit">Cantidad</label>
+
+                <select id="limit" name="limit" onchange="changeLimit(this.value)">
+                    <option value="5" <%= !query.limit || query.limit == 5 ? 'selected' : '' %>>5</option>
+                    <option value="10" <%= query.limit == 10 ? 'selected' : '' %>>10</option>
+                    <option value="20" <%= query.limit == 20 ? 'selected' : '' %>>20</option>
+                    <option value="50" <%= query.limit == 50 ? 'selected' : '' %>>50</option>
+                </select>
+            </div>
+        </section>
+        <!-- MUESTRA PRODUCTOS -->
+        <section class="product-grid">
+            <%if(products.length===0) { %>
+                <div>No hay productos</div>
+
+                <%}else{ products.forEach(product=> { %>
+                    <%- include('./partials/components/product-component.html', { product }) %>
+                        <% }) }%>
+        </section>
+        <!-- PAGINACION -->
+        <section>
+            <div class="pagination-container">
+            <% if (currentPage > 1) { %>
+                    <a href="/products?<%= new URLSearchParams({ ...query, page: currentPage - 1 }).toString() %>">
+                        ← Anterior
+                    </a>
+                <% } %>
+
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a href="/products?<%= new URLSearchParams({ ...query, page: i }).toString() %>" 
+                    class="page-btn <%= i === currentPage ? 'active' : '' %>">
+                        <%= i %>
+                    </a>
+                <% } %>
+
+                <% if (currentPage < totalPages) { %>
+                    <a href="/products?<%= new URLSearchParams({ ...query, page: currentPage + 1 }).toString() %>">
+                        Siguiente →
+                    </a>
+                <% } %>
+            </div>
+        </section>
+        <% if (session.userId) { %>
+        <section class="modal_session">
+            <div id="deleteModal" class="modal hidden">
+                <div class="modal-box">
+                    <p>¿Desea eliminar este producto? </p>
+
+                    <div class="modal-actions">
+                        <button id="cancelBtn" class="btn cancel">Cancelar</button>
+                        <button id="confirmBtn" class="btn delete">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <% } %>
+    </main>
+     <% if (session.userId) { %>
+        <script>
+            document.addEventListener('DOMContentLoaded',()=>{
+
+                const modal = document.getElementById('deleteModal');
+                const cancelBtn = document.getElementById('cancelBtn');
+                const confirmBtn = document.getElementById('confirmBtn');
+
+                let producIdToDelete = null;
+
+                document.querySelectorAll('.delete-btn').forEach(btn=>{
+                    btn.addEventListener('click',(e)=>{
+                        e.preventDefault(); //evito que el a realice su accion por defecto
+                        producIdToDelete = btn.dataset.id;
+                        modal.classList.remove("hidden");
+                    });
+                });
+
+                cancelBtn.addEventListener("click",()=>{
+                    modal.classList.add("hidden");
+                    producIdToDelete=null;
+                })
+
+                confirmBtn.addEventListener('click',async ()=>{
+
+                    if(!producIdToDelete) return;
+                    try {
+                        const res = await fetch('/products/'+producIdToDelete,{method:"DELETE"});
+                        if(res.ok){
+                            window.location.reload();
+                        }
+                    } catch (error) {
+                        console.error(err);
+                    }
+                })
+            });
+        </script>
+    <% } %>
+    <%-include('./partials/page-foot.html')%>
