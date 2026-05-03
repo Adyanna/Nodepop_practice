@@ -1,24 +1,29 @@
 <%-include('./partials/page-head.html')%>
-    <main>
-        <div class="container mt-5">
 
-            <div class="card text-center shadow">
-                <div class="card-body">
+<main class="home-hero">
 
-                    <h1 class="card-title mb-3">Bienvenido a NodePop 🚀</h1>
+    <div class="hero-content">
 
-                    <p class="card-text mb-4">
-                        Explora productos, publica los tuyos y conecta con otros usuarios.
-                    </p>
+        <h1 class="hero-title">Bienvenido a NodePop 🚀</h1>
 
-                    <a href="/products" class="btn btn-primary">
-                        Ir a productos
-                    </a>
+        <p class="hero-text">
+            Explora productos, publica los tuyos y conecta con otros usuarios.
+        </p>
 
-                </div>
-            </div>
+        <a href="/products" class="btn btn-primary hero-btn">
+            Ver productos
+        </a>
 
+        <% if (!session?.userId) { %>
+        <div class="login-box">
+            <h4>¿Aún no has iniciado sesión?</h4>
+            <p>Accede para crear, editar y gestionar tus productos.</p>
+            <a href="/login" class="btn btn-outline-light">Ingresar</a>
         </div>
-    </main>
+        <% } %>
+
+    </div>
+
+</main>
 
 <%-include('./partials/page-foot.html')%>

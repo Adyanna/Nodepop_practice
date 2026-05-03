@@ -29,36 +29,35 @@
         </form>
 
     </div>
-    <% if (errorMessage) { %>
-    <div id="toast" class="toast error">
-        ⚠️ <%= errorMessage %>
-    </div>
-<% } %>
+ 
 
+<% if (type) { %>
+<div id="toast-container"></div>
 
-  <% if (errorMessage) { %>
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("toast-container");
 
-        const toast = document.getElementById("toast");
+    const toast = document.createElement("div");
+    toast.className = `toast <%= type %>`; //error
+    toast.innerText = '<%= Message %>';
 
-        if (toast) {
-            setTimeout(() => {
-                toast.classList.add("hide");
+    container.appendChild(toast);
 
-                setTimeout(() => {
-                    toast.remove();
-                }, 300);
+    // animación
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 100);
 
-            }, 5000);
-        }
+    // desaparecer
+    setTimeout(() => {
+        toast.classList.remove("show");
 
-    });
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 5000);
 </script>
-
-<% } %>
-
-
+ <% } %>
 
 
 </main>

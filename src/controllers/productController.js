@@ -46,7 +46,8 @@ export async function productsPageController(req, res, next) {
 export function newProductoPageController(req, res, next) {
     res.render('newProduct.html', {
         title: "Crear Nuevo Producto",
-        errorMessage:null,
+        type:null,
+        Message:null,
         values:null
     });
 }
@@ -58,7 +59,8 @@ export async function createProductController(req, res, next) {
     if (req.body.name === '' || req.body.price === "" || !req.body.name || !req.body.price) {
         res.render('newProduct.html', {
             title,
-            errorMessage: "Los campos no pueden ir vacios",
+            Message: "Complete todos los campos",
+            type:'error',
             values: req.body
         });
         return

@@ -6,6 +6,7 @@
         </section>
         <section>
             <form method="GET" action="/products" class="row g-3">
+                <input type="hidden" name="limit" value="<%= query.limit || 5 %>">
                 <div class="col-md-3">
                     <input type="text" name="name" class="form-control" placeholder="Buscar producto"
                         value="<%= query.name || '' %>">
@@ -81,7 +82,7 @@
         <section class="modal_session">
             <div id="deleteModal" class="modal hidden">
                 <div class="modal-box">
-                    <p>¿Desea eliminar este producto? </p>
+                    <p id="modalText">¿Desea eliminar este producto? </p>
 
                     <div class="modal-actions">
                         <button id="cancelBtn" class="btn cancel">Cancelar</button>
@@ -97,6 +98,7 @@
             document.addEventListener('DOMContentLoaded',()=>{
 
                 const modal = document.getElementById('deleteModal');
+                const modalText = document.getElementById('modalText');
                 const cancelBtn = document.getElementById('cancelBtn');
                 const confirmBtn = document.getElementById('confirmBtn');
 
@@ -106,6 +108,8 @@
                     btn.addEventListener('click',(e)=>{
                         e.preventDefault(); //evito que el a realice su accion por defecto
                         producIdToDelete = btn.dataset.id;
+                        const name = btn.dataset.name;
+                        modalText.innerText ='¿Desea eliminar este producto?'+name;
                         modal.classList.remove("hidden");
                     });
                 });
